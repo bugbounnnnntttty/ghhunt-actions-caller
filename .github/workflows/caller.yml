@@ -1,0 +1,22 @@
+name: reusable-caller
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+  # Deliberately broader than callee's declared permissions
+
+jobs:
+  # Call a reusable workflow in a DIFFERENT repo, with different permission set
+  call-cross-repo:
+    # Read-only for the called workflow explicitly
+    permissions:
+      contents: read
+    uses: bugbounnnnntttty/ghhunt-actions-reusable/.github/workflows/reusable.yml@main
+    with:
+      note: "from-caller"
+    secrets:
+      CALLER_SECRET: "not-a-real-secret"
